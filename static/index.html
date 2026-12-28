@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Application Tracker</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div>
+    <p class="eyebrow">Pipeline, follow ups, momentum</p>
+    <h1>Job Application Tracker</h1>
+    <p class="sub">Every application, stage and follow up in one calm place.</p>
+  </div>
+  <div class="hero-actions">
+    <button id="seedBtn" class="ghost">Load demo data</button>
+    <a class="ghost" href="/api/export?format=csv">Export CSV</a>
+    <a class="ghost" href="/api/export?format=json">Export JSON</a>
+  </div>
+</header>
+
+<section class="stats" id="stats" aria-label="Statistics"></section>
+
+<main class="layout">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Applications</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search company, role, notes">
+        <select id="stageFilter">
+          <option value="">All stages</option>
+          <option>saved</option><option>applied</option><option>screening</option>
+          <option>interview</option><option>offer</option><option>rejected</option>
+          <option>withdrawn</option>
+        </select>
+        <select id="sort">
+          <option value="updated_at">Recently updated</option>
+          <option value="company">Company A to Z</option>
+          <option value="salary_max">Highest salary</option>
+          <option value="applied_date">Applied date</option>
+        </select>
+      </div>
+    </div>
+    <div id="pipeline" class="pipeline" aria-label="Stage counts"></div>
+    <div id="apps" class="apps"></div>
+    <p id="empty" class="empty" hidden>No applications match. Add one, or load the clearly labelled demo data.</p>
+  </section>
+
+  <aside>
+    <section class="panel">
+      <h2>Add application</h2>
+      <form id="addForm">
+        <label>Company <input name="company" required></label>
+        <label>Role <input name="role" required></label>
+        <label>Location <input name="location" placeholder="Remote (US)"></label>
+        <div class="row">
+          <label>Salary min <input name="salary_min" type="number" min="0"></label>
+          <label>Salary max <input name="salary_max" type="number" min="0"></label>
+        </div>
+        <label>Source <input name="source" placeholder="LinkedIn"></label>
+        <label>Job URL <input name="job_url" type="url" placeholder="https://"></label>
+        <label>Stage
+          <select name="stage">
+            <option>saved</option><option>applied</option><option>screening</option>
+            <option>interview</option><option>offer</option><option>rejected</option>
+            <option>withdrawn</option>
+          </select>
+        </label>
+        <label>Notes <textarea name="notes" rows="3"></textarea></label>
+        <button class="primary" type="submit">Add application</button>
+        <p id="formError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Follow ups</h2>
+      <div class="filters">
+        <select id="followupFilter">
+          <option value="open">Open</option>
+          <option value="overdue">Overdue</option>
+          <option value="due">Due today</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+      <div id="followups"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Import</h2>
+      <p class="hint">Paste JSON from an export, or choose a CSV export file. Duplicates are skipped.</p>
+      <textarea id="importText" rows="4" placeholder='{"applications": [...]}'></textarea>
+      <input id="importFile" type="file" accept=".csv,.json">
+      <button id="importBtn" class="primary">Import</button>
+      <p id="importResult" class="hint"></p>
+    </section>
+  </aside>
+</main>
+
+<footer>Built by Aryanmouli Cherupalli. Demo rows are labelled [Demo].</footer>
+<script src="/app.js"></script>
+</body>
+</html>
